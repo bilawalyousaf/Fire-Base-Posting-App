@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    
+<form >
+    <fieldset>
+        <legend>Login</legend>
+        <input type="email" id="email" placeholder="Email" required />
+        <input type="password" id="password" placeholder="Password" required />
+         <span>Don't have an account? <a href="../signup/index.html">Register</a></span>
+        <button type="submit">Login</button>
+    </fieldset>
+</form>
+
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script type="module" src="../firebase.mjs"></script>
+    <script type="module" src="../login/script.mjs"></script>
+</body>
+</html>

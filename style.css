@@ -1,0 +1,19 @@
+form fieldset {
+    width: 40%;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    padding: 10px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5em;
+    margin: auto;
+    min-height: 160px;
+    margin-top: 10%;
+}
+
+button, input {
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}

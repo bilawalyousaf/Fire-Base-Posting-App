@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Signup Page</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    
+<form >
+    <fieldset>
+        <legend>Signup</legend>
+        <input type="email" id="email" placeholder="Email" required />
+        <input type="password" id="password" placeholder="Password" required />
+        <input type="password" id="confirmPassword" placeholder="Confirm Password" required />
+         <span>Already have an account? <a href="../login/index.html">Login</a></span>
+        <button type="submit">Signup</button>
+    </fieldset>
+</form>
+
+
+
+<script type="module" src="../firebase.mjs"></script>
+    <script type="module" src="script.mjs"></script>
+</body>
+</html>

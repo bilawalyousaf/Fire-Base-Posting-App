@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Post Page</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <b class="userEmail"></b>
+      <button class="logout-btn">Logout</button>
+    </header>
+
+    <form>
+      <input type="text" required placeholder="Enter Title" id="title" />
+      <textarea required placeholder="Enter Description" id="description"></textarea>
+      <button>Add</button>
+    </form>
+
+    <div class="result"></div>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.30.1/moment.min.js"></script>
+    <script type="module" src="../firebase.mjs"></script>
+    <script src="app.mjs" type="module"></script>
+  </body>
+</html>
