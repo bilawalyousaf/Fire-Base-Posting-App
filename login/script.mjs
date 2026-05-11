@@ -1,7 +1,6 @@
-import {
-  getAuth,
-  signInWithEmailAndPassword,
-} from "https://www.gstatic.com/firebasejs/12.12.1/firebase-auth.js";
+// Apni firebase config wali file se auth mangwaya
+import { auth } from "../firebase.mjs";
+import { signInWithEmailAndPassword} from "https://www.gstatic.com/firebasejs/12.12.1/firebase-auth.js";
 
 document.querySelector("form").addEventListener("submit", (e) => {
   e.preventDefault();
@@ -9,8 +8,8 @@ document.querySelector("form").addEventListener("submit", (e) => {
   const email = document.querySelector("#email").value;
   const password = document.querySelector("#password").value;
 
-  const auth = getAuth();
-
+  // const auth = getAuth();
+// Direct auth use kiya (getAuth() ki zarurat nahi kyunki humne firebase.mjs se auth import kiya hai)
   signInWithEmailAndPassword(auth, email, password)
     .then((userCredential) => {
       console.log(userCredential.user);
@@ -28,6 +27,8 @@ document.querySelector("form").addEventListener("submit", (e) => {
       
     })
     .catch((error) => {
+      // Firebase ka error message console mein check karne ke liye
+      console.error(error.code);
 
      Swal.fire({
         icon: "error",

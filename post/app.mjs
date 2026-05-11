@@ -5,17 +5,19 @@ import {
   getDocs,
   doc,
   deleteDoc,
-  setDoc,
+  updateDoc, // setDoc ki jagah updateDoc behtar hai
+  query,     // Sorting ke liye
+  orderBy,   // Sorting ke liye
 } from "https://www.gstatic.com/firebasejs/12.12.1/firebase-firestore.js";
-import { app } from "../firebase.mjs";
+// Apni firebase config wali file se auth mangwaya
+import { auth } from "../firebase.mjs";
 
 import {
-  getAuth,
   onAuthStateChanged,
   signOut,
 } from "https://www.gstatic.com/firebasejs/12.12.1/firebase-auth.js";
 
-const db = getFirestore(app);
+const db = getFirestore();
 
 // create post function
 const create_post = async (e) => {
@@ -23,9 +25,15 @@ const create_post = async (e) => {
 
   const title = document.querySelector("#title").value;
   const description = document.querySelector("#description").value;
-
-  const auth = getAuth();
   const user = auth.currentUser;
+
+  if (!user) {
+    alert("Please login first");
+    return;
+  }
+
+  // const auth = getAuth();
+  // const user = auth.currentUser;
 
   try {
     await addDoc(collection(db, "posts"), {
@@ -44,48 +52,61 @@ const create_post = async (e) => {
 
 document.querySelector("form").addEventListener("submit", create_post);
 
+// Delete Post
 const delete_post = async (id) => {
+  if (confirm("Are you sure you want to delete this post?")) {
   try {
     await deleteDoc(doc(db, "posts", id));
     get_data();
   } catch (error) {
     console.error("Error deleting document:", error);
   }
+  }
 };
 
+// Edit Post
 const edit_post = async (id, title, description) => {
-  title = prompt("Enter new title", title);
-  description = prompt("Enter new description", description);
+  const newTitle = prompt("Enter new title", title);
+  const newDescription = prompt("Enter new description", description);
 
+  if (newTitle && newDescription) {
   try {
-    await setDoc(doc(db, "posts", id), {
-      title,
-      description,
+    await updateDoc(doc(db, "posts", id), {
+      title: newTitle,
+      description: newDescription,
     });
     get_data();
   } catch (error) {
     console.error("Error editing document:", error);
   }
+}
 };
 
+// Get Data with Sorting (Newest First)
 const get_data = async () => {
 
- const auth = getAuth();
+//  const auth = getAuth();
+
+const result = document.querySelector(".result");
+result.innerHTML = "Loading...";
+
   const currentUser = auth.currentUser;
 
-  const result = document.querySelector(".result");
-  result.innerHTML = "";
-
   try {
-    const querySnapshot = await getDocs(collection(db, "posts"));
-    querySnapshot.forEach((doc) => {
-      const singlePost = doc.data();
+    // FIX: Added query and orderBy to bring new posts to top
+    const q = query(collection(db, "posts"), orderBy("createdAt", "desc"));
+    const querySnapshot = await getDocs(q);
+
+    result.innerHTML = "";
+
+    querySnapshot.forEach((docSnap) => {
+      const singlePost = docSnap.data();
 
       const postCard = document.createElement("div");
       postCard.className = "post";
 
       const idElement = document.createElement("b");
-      idElement.innerText = `ID: ${doc.id}`;
+      idElement.innerText = `ID: ${docSnap.id}`;
       postCard.appendChild(idElement);
 
       const h2Element = document.createElement("h2");
@@ -104,15 +125,18 @@ const get_data = async () => {
 
       if (currentUser && currentUser.uid === singlePost.uid) {
   const btnContainer = document.createElement("div");
+  btnContainer.style.marginTop = "10px";
 
   const editBtn = document.createElement("button");
   editBtn.innerText = "Edit Post";
-  editBtn.onclick = () => edit_post(doc.id);
+  // FIX: Passing old values to prompt
+  editBtn.onclick = () => edit_post(docSnap.id, singlePost.title, singlePost.description);
   btnContainer.appendChild(editBtn);
 
   const deleteBtn = document.createElement("button");
   deleteBtn.innerText = "Delete Post";
-  deleteBtn.onclick = () => delete_post(doc.id);
+  deleteBtn.style.marginLeft = "5px";
+  deleteBtn.onclick = () => delete_post(docSnap.id);
   btnContainer.appendChild(deleteBtn);
 
   postCard.appendChild(btnContainer);
@@ -120,18 +144,21 @@ const get_data = async () => {
 
  result.appendChild(postCard);
     });
-  } catch (error) {}
+  } catch (error) {
+    console.error(error);
+  }
 };
-get_data();
+// get_data();
 
 // authentication
 
 const getCurrentUser = () => {
   try {
-    const auth = getAuth();
+    // const auth = getAuth();
     onAuthStateChanged(auth, (user) => {
       if (user) {
         document.querySelector(".userEmail").innerText = user.email;
+        get_data(); // Fetch data once auth is confirmed
       } else {
         window.location.href = "../login/index.html";
       }
@@ -145,7 +172,7 @@ getCurrentUser();
 // logout functionality
 
 document.querySelector(".logout-btn").addEventListener("click", () => {
-  const auth = getAuth();
+  // const auth = getAuth();
 
   signOut(auth)
     .then(() => {
