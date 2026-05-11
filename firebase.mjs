@@ -1,8 +1,5 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.12.1/firebase-app.js";
-import {
-  getAuth,
-  createUserWithEmailAndPassword,
-} from "https://www.gstatic.com/firebasejs/12.12.1/firebase-auth.js";
+import { getAuth } from "https://www.gstatic.com/firebasejs/12.12.1/firebase-auth.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyAM0HLAADqhUqcA26zHVp54YAyqTczRDS8",
@@ -14,4 +11,8 @@ const firebaseConfig = {
   measurementId: "G-ME3BRZ3DS7",
 };
 
-export const app = initializeApp(firebaseConfig);
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+
+// Initialize Auth and usse export kiya taki hum usse apne dusre files mein use kar sakein
+export const auth = getAuth(app);
